@@ -123,6 +123,7 @@ Rectangle {
 
     Flickable {
         id: flick
+        ScrollFeel { flick: flick }
         anchors { left: parent.left; right: parent.right; top: parent.top; bottom: parent.bottom
                   leftMargin: 14; rightMargin: Backend.railHidden ? 90 : 50; topMargin: 12 + (((root.attaching && !Backend.threadOpen) || root.replying) ? 24 : 0); bottomMargin: 12 }
         contentHeight: input.implicitHeight; clip: true
