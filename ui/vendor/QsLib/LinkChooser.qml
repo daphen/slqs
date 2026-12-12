@@ -1,5 +1,4 @@
 import QtQuick
-import QsLib
 
 // Multi-link message → pick one to open (or open all). Built on the shared
 // Modal shell (scroll/chrome/esc handled there). j/k move the cursor, ↵ opens

@@ -1,6 +1,4 @@
 import QtQuick
-import "."
-import QsLib
 
 // Small modal confirmation on the QsLib Modal shell. ask(preview) shows it;
 // ↵/y confirms, esc/n/q cancels. A long preview scrolls (no line cap) since the
@@ -11,8 +9,9 @@ Modal {
     panelWidth: Math.round(Math.min(440, dlg.width - 80))
     maxHeightFrac: 0.6
 
-    property string title: "Delete this message?"
+    property string title: ""
     property string preview: ""
+    property string confirmLabel: "confirm"
     signal confirmed()
 
     function ask(text) { preview = text; show() }
@@ -33,7 +32,7 @@ Modal {
 
     footer: Row {
         spacing: 16
-        Text { text: "⏎ / y  delete"; color: Theme.fg
+        Text { text: "⏎ / y  " + dlg.confirmLabel; color: Theme.fg
                font.family: Theme.fontFamily; font.hintingPreference: Font.PreferNoHinting; font.pixelSize: 13; font.weight: 500 }
         Text { text: "esc / n  cancel"; color: Theme.fg_muted
                font.family: Theme.fontFamily; font.hintingPreference: Font.PreferNoHinting; font.pixelSize: 13 }

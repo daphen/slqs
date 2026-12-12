@@ -15,10 +15,11 @@ Rectangle {
     width: row.implicitWidth + 28
     height: 32
     radius: 8
-    color: Theme.mode === "light" ? Theme.ink : Theme.fg
-    border.width: 1
-    border.color: Theme.hairline
+    color: "transparent"
+    border.width: 0
     Behavior on opacity { NumberAnimation { duration: Motion.base } }
+
+    ContrastSurface { anchors.fill: parent; radius: pill.radius }
 
     Row {
         id: row
@@ -28,17 +29,13 @@ Rectangle {
             width: 8; height: 8; radius: 4
             color: Theme.cursor
             anchors.verticalCenter: parent.verticalCenter
-            SequentialAnimation on opacity {
-                running: pill.visible
-                loops: Animation.Infinite
-                NumberAnimation { from: 1; to: 0.25; duration: Motion.pulse }
-                NumberAnimation { from: 0.25; to: 1; duration: Motion.pulse }
-            }
+            readonly property real pulsePhase: (OrbClock.now % (Motion.pulse * 2)) / (Motion.pulse * 2)
+            opacity: pill.visible ? 0.625 + 0.375 * Math.cos(pulsePhase * 2 * Math.PI) : 1
         }
         Text {
             id: label
             anchors.verticalCenter: parent.verticalCenter
-            color: Theme.bg
+            color: Theme.onContrast
             font.family: Theme.fontFamily
             font.hintingPreference: Font.PreferNoHinting
             font.pixelSize: 13

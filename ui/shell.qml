@@ -903,18 +903,21 @@ FloatingWindow {
                 onOpenChanged: if (!open) win.backToNormal()
             }
 
-            ConfirmDialog {
+            ConfirmPrompt {
                 id: confirmDelete
                 z: 102
+                title: "Delete this message?"
+                confirmLabel: "delete"
                 property var target: null
                 onConfirmed: { if (target) Backend.deleteMessage(target); target = null }
                 onOpenChanged: if (!open) win.backToNormal()
             }
 
-            ConfirmDialog {
+            ConfirmPrompt {
                 id: confirmUnsub
                 z: 102
                 title: "Unsubscribe from this thread?"
+                confirmLabel: "unsubscribe"
                 property var target: null
                 onConfirmed: { if (target) Backend.unsubThread(target.channel, target.ts); target = null }
                 onOpenChanged: if (!open) win.backToNormal()
@@ -922,10 +925,11 @@ FloatingWindow {
 
             // Oversized image/video: the daemon asks before doing anything, so
             // yes → compress-and-stage, no → nothing uploaded.
-            ConfirmDialog {
+            ConfirmPrompt {
                 id: confirmCompress
                 z: 102
                 title: "Compress and send?"
+                confirmLabel: "send"
                 property var target: null
                 onConfirmed: { if (target) Backend.compressUpload(target.channel, target.thread, target.path); target = null }
                 onOpenChanged: if (!open) { target = null; win.backToNormal() }
@@ -957,7 +961,7 @@ FloatingWindow {
                 onOpenChanged: if (!open) win.backToNormal()
             }
 
-            LinkPicker {
+            LinkChooser {
                 id: linkPicker
                 z: 105
                 onChosen: url => Backend.openUrl(url)

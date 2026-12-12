@@ -16,10 +16,8 @@ Autocomplete Autocomplete.qml
 BrowsePicker BrowsePicker.qml
 PeoplePicker PeoplePicker.qml
 WorkspacePicker WorkspacePicker.qml
-ConfirmDialog ConfirmDialog.qml
 KeybindHelp KeybindHelp.qml
 VoiceBar VoiceBar.qml
-LinkPicker LinkPicker.qml
 SummarizePicker SummarizePicker.qml
 SummaryModal SummaryModal.qml
 SummarizeSetup SummarizeSetup.qml

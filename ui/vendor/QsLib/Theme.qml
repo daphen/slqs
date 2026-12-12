@@ -19,6 +19,7 @@ Singleton {
         "light": {
             "bg":          "#FFFFFF",
             "bg_dim":      "#F5F5F7",
+            "canvas":      "#F6F7F4",
             "bg_alt":      "#F6F7F4",
             "selection":   "#F4F5F2",
             "surface":     "#F7F7F7",
@@ -26,8 +27,8 @@ Singleton {
             "surface1":    "#F7F7F7",
             "surface2":    "#EDEDED",
             "surface3":    "#E3E3E7",
-            "itemHover":    "#EDEDED",
-            "itemSelected": "#F4F5F2",
+            "itemHover":    "#F4F4F6",
+            "itemSelected": "#F0F0F3",
             "itemCursor":   "#E3E3E7",
             "overlay":     "#E9EAE7",
             "prompt":      "#EEEFEC",
@@ -40,6 +41,16 @@ Singleton {
             "green":       "#587969",
             "sky":         "#0284C7",
             "electric":    "#0000f2",
+            "syntaxKeyword": "#396171",
+            "syntaxString": "#396171",
+            "syntaxComment": "#959693",
+            "syntaxNumber": "#7c3438",
+            "syntaxBoolean": "#2a618d",
+            "syntaxType": "#2a618d",
+            "syntaxFunction": "#e16511",
+            "syntaxOperator": "#243560",
+            "diffAddedBg": "#DDF4FF",
+            "diffRemovedBg": "#FFF1E5",
             "cursor":      "#FF570D",
             "ink":         "#1C1C1C",
             "warning":     "#F5DECE",
@@ -50,6 +61,7 @@ Singleton {
         "dark": {
             "bg":          "#171717",
             "bg_dim":      "#0a0a0a",
+            "canvas":      "#0a0a0a",
             "bg_alt":      "#1B1B1B",
             "selection":   "#2E2E2E",
             "surface":     "#262626",
@@ -65,12 +77,22 @@ Singleton {
             "fg":          "#EDEDED",
             "fg_secondary":"#C3C8C6",
             "fg_muted":    "#707B84",
-            "red":         "#FF7B72",
+            "red":         "#D9534F",
             "orange":      "#FF570D",
             "yellow":      "#ff8a31",
             "green":       "#97B5A6",
             "sky":         "#7DD3FC",
             "electric":    "#5566ff",
+            "syntaxKeyword": "#97B5A6",
+            "syntaxString": "#CCD5E4",
+            "syntaxComment": "#707B84",
+            "syntaxNumber": "#D9534F",
+            "syntaxBoolean": "#8A92A7",
+            "syntaxType": "#8A9AA6",
+            "syntaxFunction": "#CCD5E4",
+            "syntaxOperator": "#ff8a31",
+            "diffAddedBg": "#2B3D30",
+            "diffRemovedBg": "#3A2F25",
             "cursor":      "#FF570D",
             "ink":         "#1B1B1B",
             "warning":     "#462415",
@@ -82,6 +104,7 @@ Singleton {
 
     readonly property color bg:           palettes[mode].bg
     readonly property color bgDim:        palettes[mode].bg_dim   // rail ground, darker than the editor
+    readonly property color canvas:       palettes[mode].canvas
     readonly property color bg_alt:       palettes[mode].bg_alt
     readonly property color selection:    palettes[mode].selection
     readonly property color surface:      palettes[mode].surface
@@ -104,6 +127,17 @@ Singleton {
     readonly property color green:        palettes[mode].green
     readonly property color sky:          palettes[mode].sky
     readonly property color electric:     palettes[mode].electric
+    // Syntax and diff roles, matching the Neovim theme's Keyword/String/Comment/… and Added/Removed groups.
+    readonly property color syntaxKeyword:  palettes[mode].syntaxKeyword
+    readonly property color syntaxString:   palettes[mode].syntaxString
+    readonly property color syntaxComment:  palettes[mode].syntaxComment
+    readonly property color syntaxNumber:   palettes[mode].syntaxNumber
+    readonly property color syntaxBoolean:  palettes[mode].syntaxBoolean
+    readonly property color syntaxType:     palettes[mode].syntaxType
+    readonly property color syntaxFunction: palettes[mode].syntaxFunction
+    readonly property color syntaxOperator: palettes[mode].syntaxOperator
+    readonly property color diffAddedBg:    palettes[mode].diffAddedBg
+    readonly property color diffRemovedBg:  palettes[mode].diffRemovedBg
     readonly property color cursor:       palettes[mode].cursor
     // Exposed existing palette colors (no new colors.json entries): near-black for
     // text on bright accents/badges + the modal scrim, the warning bg + yellow for
@@ -111,6 +145,8 @@ Singleton {
     readonly property color ink:          palettes[mode].ink
     readonly property color warning:      palettes[mode].warning
     readonly property color brightWhite:  palettes[mode].brightWhite
+    readonly property color contrastSurface: mode === "light" ? ink : fg
+    readonly property color onContrast: mode === "light" ? bg : ink
 
     readonly property real hairlineAlpha: palettes[mode].hairlineAlpha
     readonly property real dimmedFgAlpha: palettes[mode].dimmedFgAlpha
@@ -131,8 +167,16 @@ Singleton {
     readonly property int radiusInner: radiusCard - insetCard
     readonly property int padding:   12
     readonly property int paddingSm: 6
-    readonly property int fontSize:  14
-    readonly property string fontFamily: "BerkeleyMono Nerd Font"
+    readonly property int fontSize:  Quickshell.env("COCKPIT_DECK") === "1" ? 11 : 14
+    function resolveFontFamily(preferred) {
+        const available = Qt.fontFamilies()
+        const candidates = [preferred, "GeistMono Nerd Font", "DejaVu Sans Mono", "Noto Sans Mono", "Liberation Mono"]
+        for (const family of candidates) {
+            if (available.indexOf(family) >= 0) return family
+        }
+        return "monospace"
+    }
+    readonly property string fontFamily: resolveFontFamily("BerkeleyMono Nerd Font")
     // 400 under NativeRendering ≈ the old 500 under distance fields
     readonly property int fontWeight: 400
 
@@ -141,7 +185,7 @@ Singleton {
 
     readonly property var avatarColors: [
         "#FF570D", "#97B5A6", "#7DD3FC", "#8A92A7",
-        "#ff8a31", "#CCD5E4", "#FF7B72", "#8A9AA6"
+        "#ff8a31", "#CCD5E4", "#D9534F", "#8A9AA6"
     ]
 
     // Follow the system light/dark toggle (same file the bar watches).
